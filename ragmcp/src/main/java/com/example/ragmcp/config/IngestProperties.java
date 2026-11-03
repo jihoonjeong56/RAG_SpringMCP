@@ -1,4 +1,4 @@
-package com.example.ragmcp;
+package com.example.ragmcp.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 

@@ -1,4 +1,4 @@
-package com.example.ragmcp;
+package com.example.ragmcp.tool;
 
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.stereotype.Component;

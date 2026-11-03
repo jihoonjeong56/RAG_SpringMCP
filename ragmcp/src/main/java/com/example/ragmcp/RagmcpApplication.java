@@ -1,5 +1,7 @@
 package com.example.ragmcp;
 
+import com.example.ragmcp.config.IngestProperties;
+import com.example.ragmcp.tool.PingTool;
 import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.ai.tool.method.MethodToolCallbackProvider;
 import org.springframework.boot.SpringApplication;
