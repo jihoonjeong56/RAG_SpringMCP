@@ -2,8 +2,11 @@
 chcp 65001 > nul
 title Ollama Server
 
-set "OLLAMA_DIR=G:\Portable_AI_Studio\Engine\ollama"
-set "OLLAMA_MODELS=G:\Portable_AI_Studio\Engine\models"
+rem 이 파일이 있는 폴더의 상위 폴더(드라이브 문자와 무관) 기준으로 경로를 계산.
+for %%I in ("%~dp0..") do set "ROOT=%%~fI"
+
+set "OLLAMA_DIR=%ROOT%\Portable_AI_Studio\Engine\ollama"
+set "OLLAMA_MODELS=%ROOT%\Portable_AI_Studio\Engine\models"
 set "PATH=%OLLAMA_DIR%;%PATH%"
 
 if not exist "%OLLAMA_DIR%\ollama.exe" (
