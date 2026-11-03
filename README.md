@@ -71,4 +71,4 @@ Spring Boot MCP 서버 ── search / read_range 도구
 - [ ] 토큰 절감 효과 측정 (FileSystem MCP 대비)
 
 ## 10. 배운 점
-(직접 작성: 막혔던 부분, 의사결정 이유, 느낀 점)
+(직접 작성: 막혔던 부분, 의사결정 이유, 느낀 점, )
