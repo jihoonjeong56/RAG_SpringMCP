@@ -1,7 +1,8 @@
 spring:
   application:
     name: ragmcp
-
+  config:
+    import: optional:file:.env[.properties]
   datasource:
     url: jdbc:postgresql://localhost:5432/ragdb
     username: rag
