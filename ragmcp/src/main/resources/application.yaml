@@ -2,7 +2,23 @@ spring:
   application:
     name: ragmcp
 
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ragdb
+    username: rag
+    password: ${DB_PASSWORD}
+
   ai:
+    ollama:
+      base-url: http://localhost:11434
+      embedding:
+        options:
+          model: bge-m3
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        dimensions: 1024
+        distance-type: COSINE_DISTANCE
+        index-type: HNSW
     mcp:
       server:
         name: rag-mcp-server
