@@ -5,33 +5,34 @@
 ```
 gradlew.bat build -x test
 ```
-## 1. 프로젝트 개요
+## 프로젝트 개요
 | 항목 | 내용 |
 |---|---|
 | 기간 | 2026.10 ~ 진행 중 |
 | 형태 | 개인 프로젝트 |
 | 상태 | MCP 연결 검증 완료, 인덱싱 단계 진행 중 |
 
-## 2. 문제 정의
+## 문제 정의
 - Claude Desktop 등 사용량 한도가 있는 AI는 FileSystem MCP로 폴더와 파일을 통째로 읽으면 토큰이 빠르게 소진됨
 - 대용량 공공데이터(엑셀, PDF)는 특히 부담이 큼
 
-## 3. 해결 방향
+## 해결 방향
 - 질문과 관련된 조각(chunk)만 검색해 반환하는 **RAG 방식 MCP 서버** 구현
 - 임베딩과 검색을 **로컬(Ollama)** 에서 처리해 LLM 토큰 소비 없음
 - Claude Desktop뿐 아니라 다른 AI·에이전트도 붙을 수 있도록 **HTTP(Streamable) 방식** 채택
 
-## 4. 기술 스택
-| 구분 | 기술 |
+## 기술 스택
+| 구분 | 사용 기술 |
 |---|---|
-| 언어/프레임워크 | Java 21, Spring Boot 4, Gradle |
-| AI/MCP | Spring AI 2.0 (MCP Server, webmvc) |
-| 임베딩 | Ollama + bge-m3 (한국어·코드 혼합에 적합) |
-| 벡터 저장소 | PostgreSQL + pgvector (Docker) |
-| 문서 파싱 | Apache POI (엑셀), Apache PDFBox (PDF) |
+| 언어 / 빌드 | Java 21, Gradle |
+| 프레임워크 | Spring Boot 4.1.2, Spring AI 2.0.1 |
+| MCP | Spring AI MCP Server (WebMVC, Streamable HTTP) |
+| 벡터 저장소 | PostgreSQL 16 + pgvector (Docker) |
+| 임베딩 | Ollama `bge-m3` (1024차원, 로컬 CPU 실행) |
+| 문서 파서 | Apache PDFBox (PDF), Apache POI (Excel) |
 | 클라이언트 | Claude Desktop (mcp-remote 중계) -> UI 편의성 |
 
-## 5. 아키텍처
+## 아키텍처
 ```
 AI 클라이언트 (Claude Desktop 등)
         │  MCP (Streamable HTTP)
@@ -41,14 +42,40 @@ Spring Boot MCP 서버 ── search / read_range 도구
         ├─ Ollama (bge-m3) : 임베딩
         └─ PostgreSQL + pgvector : 벡터 검색
 ```
+## 구조
 
-## 6. 진행 과정
+```
+com.example.ragmcp
+├─ RagmcpApplication
+├─ config   : 설정 (IngestProperties)
+├─ tool     : AI에게 공개하는 MCP 도구 (PingTool)
+├─ reader   : 파일 읽기 (PdfReaderService)
+└─ chunk    : 텍스트 분할 (TextChunker)
+```
+
+## 진행 과정
 1. **환경 준비**: JDK 21 확인, 포터블 Ollama 서버에 임베딩 모델 `bge-m3` 설치
 2. **프로젝트 설정**: Spring AI BOM 도입, 스타터 의존성 최신 이름으로 정리, Java 툴체인 21 통일
 3. **MCP 연결 검증**: `ping` 도구를 구현하고 Claude Desktop에서 호출해 서버 시간 응답 확인
 4. **벡터 DB 준비**: Docker Desktop 설치 후 pgvector 컨테이너 구성 (진행 중)
 
-## 7. 트러블슈팅
+## 실행 순서
+
+1. Docker Desktop 실행 후 `ragdb` 컨테이너 시작
+2. Ollama 서버 시작 (`start_ollama.bat`)
+3. Spring Boot 실행 (`RagmcpApplication`)
+4. Claude Desktop 실행 (Spring Boot 재시작 시 Claude Desktop도 다시 시작해야 연결됨)
+
+## 설정
+
+- DB 비밀번호는 `ragmcp/.env`의 `DB_PASSWORD`로 관리하며, `.gitignore`에 포함.
+- 인덱싱할 폴더, 청크 크기 등은 `application.yaml`의 `rag.ingest`에서 변경.
+
+```
+DB_PASSWORD=your_password
+```
+
+## 트러블슈팅
 | 문제 | 원인 | 해결 |
 |---|---|---|
 | 빌드 실패 | Spring AI 의존성에 버전 관리 없음, 구버전 스타터 이름 사용 | BOM 추가, 스타터 이름 교체 |
@@ -56,19 +83,20 @@ Spring Boot MCP 서버 ── search / read_range 도구
 | IntelliJ 실행 시 LinkageError | IDE 실행 JDK와 컴파일 JDK 불일치 의심 | Project SDK, Gradle JVM을 21로 통일 |
 | Claude Desktop의 HTTP MCP 직접 연결 어려움 | 로컬 HTTP 서버 연결 제약 | `mcp-remote`로 중계 |
 
-## 8. 설계 포인트
+## 설계 포인트
 - MCP 도구는 `search`, `read_range` 등 **최소한으로 구성**해 도구 정의 토큰도 절감
 - top-k, 조각 길이, 총 글자 수 **상한을 서버에서 강제**
 - 경로, 줄 번호 등 메타데이터 반환으로 필요한 범위만 추가 조회
 - 변경분만 재임베딩하는 **증분 인덱싱** 예정
 
-## 9. 앞으로의 계획
-- [ ] pgvector 컨테이너 연동
-- [ ] 엑셀·PDF 파싱과 청킹
-- [ ] 임베딩 후 저장 (인덱싱 파이프라인)
-- [ ] `search` / `read_range` 도구 구현과 검색 품질 튜닝
-- [ ] 다른 AI 클라이언트 연결
-- [ ] 토큰 절감 효과 측정 (FileSystem MCP 대비)
-
-## 10. 배운 점
+## 진행 현황
+- [x] 환경 구축 (JDK, Ollama, `bge-m3`, Docker, pgvector)
+- [x] Spring AI MCP 서버 구성과 `ping` 도구로 Claude Desktop 연결 확인
+- [x] DB 연결과 인덱싱 설정 (`application.yaml`, `IngestProperties`)
+- [x] PDF 읽기와 청킹 코드 작성 (`PdfReaderService`, `TextChunker`)
+- [ ] 엑셀 읽기와 청킹
+- [ ] 인덱싱 실행 흐름 (임베딩 후 `vector_store` 저장)
+- [ ] MCP 도구 `search`, `read_range` 구현
+- [ ] 다른 AI 클라이언트 연결 확인
+## 배운 점
 (직접 작성: 막혔던 부분, 의사결정 이유, 느낀 점, )
