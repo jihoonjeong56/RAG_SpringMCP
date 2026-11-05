@@ -65,6 +65,7 @@ com.example.ragmcp
 2. Ollama 서버 시작 (`start_ollama.bat`)
 3. Spring Boot 실행 (`RagmcpApplication`)
 4. Claude Desktop 실행 (Spring Boot 재시작 시 Claude Desktop도 다시 시작해야 연결됨)
+        -> 실행 후 새 세션(채팅) 열어서 Ping 도구 호출 해보기 : MCP 연결 확인용
 
 ## 설정
 
