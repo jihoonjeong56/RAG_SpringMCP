@@ -49,9 +49,20 @@ com.example.ragmcp
 ├─ RagmcpApplication
 ├─ config   : 설정 (IngestProperties)
 ├─ tool     : AI에게 공개하는 MCP 도구 (PingTool)
-├─ reader   : 파일 읽기 (PdfReaderService)
+├─ reader   : 파일 읽기 (PdfReaderService, ExcelReaderService)
 └─ chunk    : 텍스트 분할 (TextChunker)
 ```
+
+## 문서 처리 방식
+
+| 형식 | 읽기 | 청킹 | 저장하는 메타데이터 |
+|---|---|---|---|
+| PDF | 페이지 단위로 텍스트 추출 | 페이지 글을 최대 글자 수 기준으로 분할 | 파일명, 경로, 페이지 번호, 조각 번호 |
+| Excel (.xlsx) | 시트별 첫 내용 줄을 헤더로 사용 | 설정한 행 수(기본 20행)씩 묶고, 각 행을 `헤더: 값 \| 헤더: 값`으로 변환 | 파일명, 경로, 시트명, 시작·끝 행, 조각 번호 |
+
+- 글자가 거의 없는 PDF 페이지는 스캔본으로 보고 건너뛰며, 로그로 표시합니다.
+- 엑셀 수식 셀은 저장된 계산 결과값을 사용합니다.
+- 엑셀 청크 앞에는 `[파일명 / 시트명 / 시작~끝행]`을 붙여 출처를 알 수 있게 합니다.
 
 ## 진행 과정
 1. **환경 준비**: JDK 21 확인, 포터블 Ollama 서버에 임베딩 모델 `bge-m3` 설치
@@ -91,13 +102,28 @@ DB_PASSWORD=your_password
 - 변경분만 재임베딩하는 **증분 인덱싱** 예정
 
 ## 진행 현황
+
 - [x] 환경 구축 (JDK, Ollama, `bge-m3`, Docker, pgvector)
 - [x] Spring AI MCP 서버 구성과 `ping` 도구로 Claude Desktop 연결 확인
 - [x] DB 연결과 인덱싱 설정 (`application.yaml`, `IngestProperties`)
 - [x] PDF 읽기와 청킹 코드 작성 (`PdfReaderService`, `TextChunker`)
-- [ ] 엑셀 읽기와 청킹
-- [ ] 인덱싱 실행 흐름 (임베딩 후 `vector_store` 저장)
+- [x] 엑셀 읽기와 청킹 코드 작성 (`ExcelReaderService`)
+- [ ] 인덱싱 실행 흐름 (폴더 탐색, 임베딩, `vector_store` 저장)
 - [ ] MCP 도구 `search`, `read_range` 구현
 - [ ] 다른 AI 클라이언트 연결 확인
+
+## 설계 메모
+
+- 검색 결과는 상위 k개, 조각당 글자 수 상한을 서버에서 강제해 토큰 사용량을 제한.
+- 청크마다 출처(파일명, 페이지 또는 시트·행 범위)를 메타데이터로 저장해, 필요한 부분만 추가로 읽을 수 있게 구성.
+- 엑셀은 열 이름이 함께 들어간 문장으로 바꿔 저장해 검색 정확도를 향.
+
+## 알려진 한계
+
+- `.xlsx`만 지원하고 `.xls`는 지원하지 않음.
+- 엑셀 병합 셀은 첫 칸에만 값이 있어, 나머지 칸은 빈 값으로 Read.
+- 스캔본 PDF는 OCR 없이 생략.
+- 매우 큰 엑셀은 전체를 메모리에 올리는 방식이라 부담이 될 가능성이 있음.
+
 ## 배운 점
 (직접 작성: 막혔던 부분, 의사결정 이유, 느낀 점, )
