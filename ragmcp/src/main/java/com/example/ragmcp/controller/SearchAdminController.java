@@ -25,7 +25,8 @@ public class SearchAdminController {
     public Map<String, Object> search(
             @RequestParam("q") String q,
             @RequestParam(value = "k", defaultValue = "10") int k,
-            @RequestParam(value = "source", required = false) String source
+            @RequestParam(value = "source", required = false) String source,
+            @RequestParam(value = "full", defaultValue = "false") boolean full
     ) {
         int topK = Math.max(1, Math.min(k, 20));
 
@@ -55,6 +56,9 @@ public class SearchAdminController {
                 String text = d.getText() == null ? "" : d.getText();
                 item.put("length", text.length());
                 item.put("preview", text.length() > 300 ? text.substring(0,300): text);
+                if(full){
+                    item.put("text", text);  // 조각 전체 글 (평가 스크립트용)
+                }
                 results.add(item);
             }
         }
