@@ -1,0 +1,213 @@
+{
+  "label": "sample",
+  "split": "dev",
+  "k": 10,
+  "summary": [
+    {
+      "name": "전체",
+      "n": 5,
+      "subject": {
+        "hit@1": 0.8,
+        "hit@3": 0.8,
+        "hit@5": 0.8,
+        "hit@10": 0.8,
+        "MRR": 0.8
+      },
+      "phrase": {
+        "hit@1": 0.8,
+        "hit@3": 0.8,
+        "hit@5": 0.8,
+        "hit@10": 0.8,
+        "MRR": 0.8
+      }
+    },
+    {
+      "name": "유형:keyword",
+      "n": 2,
+      "subject": {
+        "hit@1": 0.5,
+        "hit@3": 0.5,
+        "hit@5": 0.5,
+        "hit@10": 0.5,
+        "MRR": 0.5
+      },
+      "phrase": {
+        "hit@1": 0.5,
+        "hit@3": 0.5,
+        "hit@5": 0.5,
+        "hit@10": 0.5,
+        "MRR": 0.5
+      }
+    },
+    {
+      "name": "유형:paraphrase",
+      "n": 3,
+      "subject": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 1.0
+      },
+      "phrase": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 1.0
+      }
+    },
+    {
+      "name": "일반 질문",
+      "n": 5,
+      "subject": {
+        "hit@1": 0.8,
+        "hit@3": 0.8,
+        "hit@5": 0.8,
+        "hit@10": 0.8,
+        "MRR": 0.8
+      },
+      "phrase": {
+        "hit@1": 0.8,
+        "hit@3": 0.8,
+        "hit@5": 0.8,
+        "hit@10": 0.8,
+        "MRR": 0.8
+      }
+    }
+  ],
+  "latency_ms": [
+    114,
+    133,
+    147,
+    160,
+    171
+  ],
+  "rows": [
+    {
+      "id": 1,
+      "type": "paraphrase",
+      "confusable": false,
+      "question": "쓰레기를 태울 때 나오는 유해 물질을 줄이는 방법을 묻는 문제",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "환경공학개론-D.pdf",
+          1,
+          0.598
+        ],
+        [
+          "영어-D.pdf",
+          2,
+          0.583
+        ],
+        [
+          "안전관리론-D.pdf",
+          2,
+          0.566
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "type": "keyword",
+      "confusable": false,
+      "question": "온배수",
+      "subject_rank": null,
+      "phrase_rank": null,
+      "top3": [
+        [
+          "관세청_전국 및 부산권항 선용품 무역통계_20260930.xlsx",
+          null,
+          0.359
+        ],
+        [
+          "관세청_전국 및 부산권항 선용품 무역통계_20260930.xlsx",
+          null,
+          0.356
+        ],
+        [
+          "관세청_전국 및 부산권항 선용품 무역통계_20260930.xlsx",
+          null,
+          0.355
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "type": "paraphrase",
+      "confusable": false,
+      "question": "공기 오염이 생활과 환경에 미치는 영향으로 틀린 것",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "환경공학개론-D.pdf",
+          1,
+          0.64
+        ],
+        [
+          "행정법총론-D.pdf",
+          3,
+          0.518
+        ],
+        [
+          "조림-D.pdf",
+          1,
+          0.48
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "type": "paraphrase",
+      "confusable": false,
+      "question": "음식물 같은 유기 쓰레기를 거름으로 만드는 방식의 특징",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "환경공학개론-D.pdf",
+          1,
+          0.464
+        ],
+        [
+          "영어-D.pdf",
+          2,
+          0.438
+        ],
+        [
+          "환경공학개론-D.pdf",
+          2,
+          0.43
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "type": "keyword",
+      "confusable": false,
+      "question": "폐기물 성상분석 절차",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "환경공학개론-D.pdf",
+          1,
+          0.493
+        ],
+        [
+          "환경공학개론-D.pdf",
+          2,
+          0.489
+        ],
+        [
+          "안전관리론-D.pdf",
+          2,
+          0.487
+        ]
+      ]
+    }
+  ]
+}
