@@ -1,0 +1,47 @@
+[
+    {
+    "id": 1,
+    "split": "dev",
+    "type": "paraphrase",
+    "confusable": false,
+    "question": "쓰레기를 태울 때 나오는 유해 물질을 줄이는 방법을 묻는 문제",
+    "source": "환경공학개론-D.pdf",
+    "gold_phrase": "다이옥신"
+  },
+  {
+    "id": 2,
+    "split": "dev",
+    "type": "keyword",
+    "confusable": false,
+    "question": "온배수",
+    "source": "환경공학개론-D.pdf",
+    "gold_phrase": "온배수"
+  },
+  {
+    "id": 3,
+    "split": "dev",
+    "type": "paraphrase",
+    "confusable": false,
+    "question": "공기 오염이 생활과 환경에 미치는 영향으로 틀린 것",
+    "source": "환경공학개론-D.pdf",
+    "gold_phrase": "대기오염의 영향"
+  },
+  {
+    "id": 4,
+    "split": "dev",
+    "type": "paraphrase",
+    "confusable": false,
+    "question": "음식물 같은 유기 쓰레기를 거름으로 만드는 방식의 특징",
+    "source": "환경공학개론-D.pdf",
+    "gold_phrase": "퇴비화"
+  },
+  {
+    "id": 5,
+    "split": "dev",
+    "type": "keyword",
+    "confusable": false,
+    "question": "폐기물 성상분석 절차",
+    "source": "환경공학개론-D.pdf",
+    "gold_phrase": "성상분석"
+  }
+]
