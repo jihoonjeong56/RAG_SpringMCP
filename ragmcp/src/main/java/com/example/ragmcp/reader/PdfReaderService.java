@@ -2,6 +2,7 @@ package com.example.ragmcp.reader;
 
 import com.example.ragmcp.chunk.TextChunker;
 import com.example.ragmcp.config.IngestProperties;
+import lombok.RequiredArgsConstructor;
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
@@ -15,19 +16,31 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 @Service
+@RequiredArgsConstructor
 public class PdfReaderService {
     private final IngestProperties props;
 
-    public PdfReaderService(IngestProperties props) {
-        this.props = props;
-    }
+    // 시험지 머리글: "2026년도 ... 필기시험 <과목명> 책형 N쪽"
+    private static final Pattern EXAM_HEADER =
+            Pattern.compile("^\\d{4}년도\\s.*?필기시험\\s+(.+?)\\s+책형\\s+\\d+쪽[ \\t]*$", Pattern.MULTILINE);
 
     // 읽기 결과: 만들어진 문서 조각들 + 통계 (스캔본 의심 페이지 수 확인용)
     public record PdfResult(List<Document> documents, int totalPages, int skippedPages) {
 
     }
+    // 머리글을 "[과목명]"으로 줄임 (머리글이 없는 파일은 그대로 둠)
+    private static String simplifyHeader(String text) {
+        Matcher m = EXAM_HEADER.matcher(text);
+        if (m.find()) {
+            return text.substring(0, m.start()) + "[" + m.group(1) + "]" + text.substring(m.end());
+        }
+        return text;
+    }
+
     public PdfResult read (Path pdfPath) throws IOException {
         List<Document> documents = new ArrayList<>();
         int skipped = 0;
@@ -43,6 +56,7 @@ public class PdfReaderService {
                 stripper.setStartPage(page);
                 stripper.setEndPage(page);
                 String text = stripper.getText(pdf).strip();
+                text = simplifyHeader(text);
 
                 // 글자가 거의 없으면 스팬본으로 보고 건더뛰
                 if (text.length()< props.pdfMinCharsPerPage()){
