@@ -28,6 +28,8 @@ public class PdfReaderService {
     private static final Pattern EXAM_HEADER =
             Pattern.compile("^\\d{4}년도\\s.*?필기시험\\s+(.+?)\\s+책형\\s+\\d+쪽[ \\t]*$", Pattern.MULTILINE);
 
+    private static final Pattern QUESTION_START = Pattern.compile("(?m)^(\\d{1,2})\\.\\s");
+
     // 읽기 결과: 만들어진 문서 조각들 + 통계 (스캔본 의심 페이지 수 확인용)
     public record PdfResult(List<Document> documents, int totalPages, int skippedPages) {
 
@@ -65,7 +67,10 @@ public class PdfReaderService {
                 }
 
                 //페이지 글을 최대 글자 수 기준으로 조각내기
-                List<String> chunks = TextChunker.split(text, props.maxChunkChars());
+                List<String> chunks = splitByQuestion(text);
+                if(chunks.isEmpty()){
+                    chunks = TextChunker.split(text, props.maxChunkChars()); // 문항 형식이 아니면 기존 방식
+                }
                 for(int i = 0; i < chunks.size(); i++){
                     Map<String, Object> metadata = new HashMap<>();
                     metadata.put("source", pdfPath.getFileName().toString());
@@ -78,5 +83,36 @@ public class PdfReaderService {
             }
         }
         return new PdfResult(documents, totalPages, skipped);
+    }
+
+    private List<String> splitByQuestion(String text){
+        List<Integer> starts = new ArrayList<>();
+        int expected = -1;
+        Matcher m = QUESTION_START.matcher(text);
+        while (m.find()){
+            int no =  Integer.parseInt(m.group(1));
+            if (expected == -1 || no == expected){
+                starts.add(m.start());
+                expected = no + 1;
+            }
+        }
+        if (starts.size() <3){
+            return new ArrayList<>();
+        }
+
+        String header = "";
+        int firstNewline = text.indexOf('\n');
+        if (text.startsWith("[") && firstNewline> 0){
+            header = text.substring(0, firstNewline).strip()+"\n";
+        }
+        List<String> result = new ArrayList<>();
+        for (int i = 0; i < starts.size(); i++ ) {
+            int end = (i + 1   < starts.size()) ? starts.get(i+1) : text.length();
+            String block = text.substring(starts.get(i), end).strip();
+            for(String piece : TextChunker.split(block, props.maxChunkChars())) {
+                result.add(header + piece);
+            }
+        }
+        return result;
     }
 }
