@@ -1,0 +1,621 @@
+{
+  "label": "q_chunk",
+  "split": "dev",
+  "k": 10,
+  "summary": [
+    {
+      "name": "전체",
+      "n": 20,
+      "subject": {
+        "hit@1": 0.85,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 0.925
+      },
+      "phrase": {
+        "hit@1": 0.85,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 0.9166666666666666
+      }
+    },
+    {
+      "name": "유형:keyword",
+      "n": 6,
+      "subject": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 1.0
+      },
+      "phrase": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 1.0
+      }
+    },
+    {
+      "name": "유형:paraphrase",
+      "n": 14,
+      "subject": {
+        "hit@1": 0.7857142857142857,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 0.8928571428571429
+      },
+      "phrase": {
+        "hit@1": 0.7857142857142857,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 0.880952380952381
+      }
+    },
+    {
+      "name": "헷갈리는 질문",
+      "n": 15,
+      "subject": {
+        "hit@1": 0.8,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 0.9
+      },
+      "phrase": {
+        "hit@1": 0.8,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 0.888888888888889
+      }
+    },
+    {
+      "name": "일반 질문",
+      "n": 5,
+      "subject": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 1.0
+      },
+      "phrase": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 1.0
+      }
+    }
+  ],
+  "latency_ms": [
+    94,
+    94,
+    98,
+    99,
+    102,
+    102,
+    111,
+    113,
+    116,
+    117,
+    121,
+    124,
+    126,
+    128,
+    129,
+    131,
+    132,
+    139,
+    140,
+    185
+  ],
+  "rows": [
+    {
+      "id": 1,
+      "type": "paraphrase",
+      "confusable": true,
+      "question": "건강보험료를 소득이 높은 사람에게 더 많이 부과하는 정책은 어떤 유형인지 묻는 문제",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "공중보건-D.pdf",
+          1,
+          0.687
+        ],
+        [
+          "지역사회간호-D.pdf",
+          1,
+          0.546
+        ],
+        [
+          "사회복지학개론-D.pdf",
+          2,
+          0.528
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "type": "keyword",
+      "confusable": true,
+      "question": "오존 주의보 발령 기준 농도",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "공중보건-D.pdf",
+          2,
+          0.76
+        ],
+        [
+          "환경공학개론-D.pdf",
+          2,
+          0.488
+        ],
+        [
+          "환경공학개론-D.pdf",
+          1,
+          0.475
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "type": "paraphrase",
+      "confusable": false,
+      "question": "진단 검사가 실제 감염자를 얼마나 잘 가려내는지를 뜻하는 수치",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "공중보건-D.pdf",
+          1,
+          0.607
+        ],
+        [
+          "공중보건-D.pdf",
+          1,
+          0.488
+        ],
+        [
+          "지역사회간호-D.pdf",
+          2,
+          0.461
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "type": "paraphrase",
+      "confusable": true,
+      "question": "지역사회 보건사업을 단계별로 기획하는 모형의 진행 순서",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "보건행정-D.pdf",
+          1,
+          0.699
+        ],
+        [
+          "지역사회간호-D.pdf",
+          2,
+          0.688
+        ],
+        [
+          "지역사회간호-D.pdf",
+          1,
+          0.604
+        ]
+      ]
+    },
+    {
+      "id": 7,
+      "type": "keyword",
+      "confusable": true,
+      "question": "예산 총계주의 원칙",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "보건행정-D.pdf",
+          2,
+          0.679
+        ],
+        [
+          "행정학개론(지방행정 포함)-D.pdf",
+          1,
+          0.569
+        ],
+        [
+          "안전관리론-D.pdf",
+          1,
+          0.514
+        ]
+      ]
+    },
+    {
+      "id": 8,
+      "type": "paraphrase",
+      "confusable": true,
+      "question": "재난 현장에서 환자를 색으로 나누는 분류에서 흑색이 뜻하는 환자",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "지역사회간호-D.pdf",
+          2,
+          0.743
+        ],
+        [
+          "재난관리론-D.pdf",
+          2,
+          0.637
+        ],
+        [
+          "안전관리론-D.pdf",
+          2,
+          0.48
+        ]
+      ]
+    },
+    {
+      "id": 10,
+      "type": "keyword",
+      "confusable": false,
+      "question": "BCG 백신 면역 획득 방법",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "지역사회간호-D.pdf",
+          1,
+          0.708
+        ],
+        [
+          "지역사회간호-D.pdf",
+          2,
+          0.44
+        ],
+        [
+          "보건행정-D.pdf",
+          1,
+          0.419
+        ]
+      ]
+    },
+    {
+      "id": 11,
+      "type": "paraphrase",
+      "confusable": true,
+      "question": "존재, 관계, 성장 세 가지 욕구로 나눈 동기이론",
+      "subject_rank": 2,
+      "phrase_rank": 2,
+      "top3": [
+        [
+          "교육학개론-D.pdf",
+          1,
+          0.668
+        ],
+        [
+          "간호관리-D.pdf",
+          1,
+          0.657
+        ],
+        [
+          "사회복지학개론-D.pdf",
+          1,
+          0.622
+        ]
+      ]
+    },
+    {
+      "id": 13,
+      "type": "keyword",
+      "confusable": false,
+      "question": "허니팟 허니넷",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "정보보호론-D.pdf",
+          1,
+          0.613
+        ],
+        [
+          "toaz.info-tm-1401-aveva-plant-12-series-programmable-macro-language-basic-rev-30-pr_6944dfdd00e8d2176dbd10f289f82013.pdf",
+          1,
+          0.385
+        ],
+        [
+          "toaz.info-tm-1401-aveva-plant-12-series-programmable-macro-language-basic-rev-30-pr_6944dfdd00e8d2176dbd10f289f82013.pdf",
+          6,
+          0.381
+        ]
+      ]
+    },
+    {
+      "id": 14,
+      "type": "paraphrase",
+      "confusable": true,
+      "question": "신뢰하는 호스트인 척 속이는 네트워크 공격",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "정보보호론-D.pdf",
+          2,
+          0.697
+        ],
+        [
+          "정보보호론-D.pdf",
+          1,
+          0.574
+        ],
+        [
+          "정보보호론-D.pdf",
+          1,
+          0.559
+        ]
+      ]
+    },
+    {
+      "id": 16,
+      "type": "keyword",
+      "confusable": false,
+      "question": "싱글톤 패턴 생성자",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "컴퓨터일반-D.pdf",
+          2,
+          0.567
+        ],
+        [
+          "toaz.info-tm-1401-aveva-plant-12-series-programmable-macro-language-basic-rev-30-pr_6944dfdd00e8d2176dbd10f289f82013.pdf",
+          62,
+          0.446
+        ],
+        [
+          "toaz.info-tm-1401-aveva-plant-12-series-programmable-macro-language-basic-rev-30-pr_6944dfdd00e8d2176dbd10f289f82013.pdf",
+          51,
+          0.435
+        ]
+      ]
+    },
+    {
+      "id": 17,
+      "type": "paraphrase",
+      "confusable": true,
+      "question": "법령 위반에 대해 제재처분을 할 수 있는 기간 제한",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "행정법총론-D.pdf",
+          3,
+          0.649
+        ],
+        [
+          "행정학개론(지방행정 포함)-D.pdf",
+          2,
+          0.545
+        ],
+        [
+          "행정법총론-D.pdf",
+          2,
+          0.54
+        ]
+      ]
+    },
+    {
+      "id": 19,
+      "type": "paraphrase",
+      "confusable": true,
+      "question": "특별회계와 추가경정예산이 함께 예외가 되는 예산 원칙",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "행정학개론(지방행정 포함)-D.pdf",
+          1,
+          0.778
+        ],
+        [
+          "보건행정-D.pdf",
+          2,
+          0.555
+        ],
+        [
+          "회계학-D.pdf",
+          3,
+          0.491
+        ]
+      ]
+    },
+    {
+      "id": 20,
+      "type": "paraphrase",
+      "confusable": true,
+      "question": "노력과 성과, 보상의 연결을 설명하는 동기부여 과정이론",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "행정학개론(지방행정 포함)-D.pdf",
+          2,
+          0.685
+        ],
+        [
+          "안전관리론-D.pdf",
+          2,
+          0.573
+        ],
+        [
+          "교육학개론-D.pdf",
+          1,
+          0.57
+        ]
+      ]
+    },
+    {
+      "id": 22,
+      "type": "paraphrase",
+      "confusable": true,
+      "question": "실내 화재에서 천장에 모인 가연성 가스가 한꺼번에 불붙는 현상",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "재난관리론-D.pdf",
+          1,
+          0.722
+        ],
+        [
+          "간호관리-D.pdf",
+          1,
+          0.504
+        ],
+        [
+          "안전관리론-D.pdf",
+          1,
+          0.488
+        ]
+      ]
+    },
+    {
+      "id": 23,
+      "type": "paraphrase",
+      "confusable": true,
+      "question": "재난 현장에서 사상자를 검진해 단계별로 나누는 팀의 역할",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "재난관리론-D.pdf",
+          2,
+          0.64
+        ],
+        [
+          "지역사회간호-D.pdf",
+          2,
+          0.516
+        ],
+        [
+          "간호관리-D.pdf",
+          1,
+          0.508
+        ]
+      ]
+    },
+    {
+      "id": 25,
+      "type": "paraphrase",
+      "confusable": true,
+      "question": "버드가 제시한 사고 발생 비율",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "안전관리론-D.pdf",
+          1,
+          0.691
+        ],
+        [
+          "공중보건-D.pdf",
+          1,
+          0.479
+        ],
+        [
+          "재난관리론-D.pdf",
+          1,
+          0.456
+        ]
+      ]
+    },
+    {
+      "id": 26,
+      "type": "paraphrase",
+      "confusable": true,
+      "question": "직장에서 일하며 받는 훈련 방식에 대한 설명 중 틀린 것",
+      "subject_rank": 2,
+      "phrase_rank": 2,
+      "top3": [
+        [
+          "보건행정-D.pdf",
+          1,
+          0.638
+        ],
+        [
+          "안전관리론-D.pdf",
+          1,
+          0.63
+        ],
+        [
+          "안전관리론-D.pdf",
+          2,
+          0.57
+        ]
+      ]
+    },
+    {
+      "id": 28,
+      "type": "paraphrase",
+      "confusable": true,
+      "question": "광화학 스모그를 만드는 물질에 해당하지 않는 것",
+      "subject_rank": 2,
+      "phrase_rank": 3,
+      "top3": [
+        [
+          "재난관리론-D.pdf",
+          1,
+          0.619
+        ],
+        [
+          "환경공학개론-D.pdf",
+          2,
+          0.569
+        ],
+        [
+          "환경공학개론-D.pdf",
+          1,
+          0.543
+        ]
+      ]
+    },
+    {
+      "id": 29,
+      "type": "keyword",
+      "confusable": false,
+      "question": "온배수 방류",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "환경공학개론-D.pdf",
+          1,
+          0.59
+        ],
+        [
+          "관세청_전국 및 부산권항 선용품 무역통계_20260930.xlsx",
+          null,
+          0.453
+        ],
+        [
+          "관세청_전국 및 부산권항 선용품 무역통계_20260930.xlsx",
+          null,
+          0.449
+        ]
+      ]
+    }
+  ]
+}

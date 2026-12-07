@@ -1,0 +1,361 @@
+{
+  "label": "q_chunk_test",
+  "split": "test",
+  "k": 10,
+  "summary": [
+    {
+      "name": "전체",
+      "n": 10,
+      "subject": {
+        "hit@1": 0.8,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 0.8833333333333334
+      },
+      "phrase": {
+        "hit@1": 0.8,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 0.8833333333333334
+      }
+    },
+    {
+      "name": "유형:keyword",
+      "n": 4,
+      "subject": {
+        "hit@1": 0.75,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 0.875
+      },
+      "phrase": {
+        "hit@1": 0.75,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 0.875
+      }
+    },
+    {
+      "name": "유형:paraphrase",
+      "n": 6,
+      "subject": {
+        "hit@1": 0.8333333333333334,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 0.8888888888888888
+      },
+      "phrase": {
+        "hit@1": 0.8333333333333334,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 0.8888888888888888
+      }
+    },
+    {
+      "name": "헷갈리는 질문",
+      "n": 6,
+      "subject": {
+        "hit@1": 0.8333333333333334,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 0.8888888888888888
+      },
+      "phrase": {
+        "hit@1": 0.8333333333333334,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 0.8888888888888888
+      }
+    },
+    {
+      "name": "일반 질문",
+      "n": 4,
+      "subject": {
+        "hit@1": 0.75,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 0.875
+      },
+      "phrase": {
+        "hit@1": 0.75,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "MRR": 0.875
+      }
+    }
+  ],
+  "latency_ms": [
+    104,
+    114,
+    118,
+    121,
+    130,
+    139,
+    142,
+    160,
+    170,
+    176
+  ],
+  "rows": [
+    {
+      "id": 3,
+      "type": "paraphrase",
+      "confusable": true,
+      "question": "하인리히 법칙(1:29:300)에서 300이 가리키는 사고 유형",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "공중보건-D.pdf",
+          1,
+          0.76
+        ],
+        [
+          "안전관리론-D.pdf",
+          1,
+          0.511
+        ],
+        [
+          "안전관리론-D.pdf",
+          1,
+          0.479
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "type": "paraphrase",
+      "confusable": true,
+      "question": "보건의료 조직에서 현장 업무를 하면서 받는 교육훈련의 장점",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "보건행정-D.pdf",
+          1,
+          0.562
+        ],
+        [
+          "안전관리론-D.pdf",
+          1,
+          0.54
+        ],
+        [
+          "공중보건-D.pdf",
+          1,
+          0.494
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "type": "paraphrase",
+      "confusable": true,
+      "question": "위험요인에 노출된 집단과 아닌 집단의 질병 발생률을 비교하는 연구 방법",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "지역사회간호-D.pdf",
+          2,
+          0.66
+        ],
+        [
+          "공중보건-D.pdf",
+          1,
+          0.538
+        ],
+        [
+          "통신이론-D.pdf",
+          1,
+          0.5
+        ]
+      ]
+    },
+    {
+      "id": 12,
+      "type": "keyword",
+      "confusable": false,
+      "question": "변혁적 리더십 구성요소",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "간호관리-D.pdf",
+          2,
+          0.725
+        ],
+        [
+          "간호관리-D.pdf",
+          1,
+          0.53
+        ],
+        [
+          "toaz.info-tm-1401-aveva-plant-12-series-programmable-macro-language-basic-rev-30-pr_6944dfdd00e8d2176dbd10f289f82013.pdf",
+          5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "id": 15,
+      "type": "paraphrase",
+      "confusable": true,
+      "question": "텔넷을 대체하는 안전한 원격 접속 서비스",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "컴퓨터일반-D.pdf",
+          1,
+          0.672
+        ],
+        [
+          "정보보호론-D.pdf",
+          2,
+          0.486
+        ],
+        [
+          "지적측량-D.pdf",
+          2,
+          0.439
+        ]
+      ]
+    },
+    {
+      "id": 18,
+      "type": "paraphrase",
+      "confusable": true,
+      "question": "정부가 특정 집단에 이익을 나눠주고 나눠먹기가 나타날 수 있는 정책 유형",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "행정학개론(지방행정 포함)-D.pdf",
+          1,
+          0.642
+        ],
+        [
+          "공중보건-D.pdf",
+          1,
+          0.577
+        ],
+        [
+          "행정학개론(지방행정 포함)-D.pdf",
+          2,
+          0.568
+        ]
+      ]
+    },
+    {
+      "id": 21,
+      "type": "keyword",
+      "confusable": false,
+      "question": "쓰레기통모형",
+      "subject_rank": 2,
+      "phrase_rank": 2,
+      "top3": [
+        [
+          "toaz.info-tm-1401-aveva-plant-12-series-programmable-macro-language-basic-rev-30-pr_6944dfdd00e8d2176dbd10f289f82013.pdf",
+          98,
+          0.452
+        ],
+        [
+          "행정학개론(지방행정 포함)-D.pdf",
+          1,
+          0.451
+        ],
+        [
+          "환경공학개론-D.pdf",
+          1,
+          0.449
+        ]
+      ]
+    },
+    {
+      "id": 24,
+      "type": "keyword",
+      "confusable": false,
+      "question": "정상사고이론 페로우",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "재난관리론-D.pdf",
+          1,
+          0.633
+        ],
+        [
+          "안전관리론-D.pdf",
+          1,
+          0.469
+        ],
+        [
+          "사회복지학개론-D.pdf",
+          2,
+          0.436
+        ]
+      ]
+    },
+    {
+      "id": 27,
+      "type": "paraphrase",
+      "confusable": true,
+      "question": "위생요인과 동기요인으로 나누는 이론",
+      "subject_rank": 3,
+      "phrase_rank": 3,
+      "top3": [
+        [
+          "교육학개론-D.pdf",
+          1,
+          0.587
+        ],
+        [
+          "지역사회간호-D.pdf",
+          2,
+          0.581
+        ],
+        [
+          "안전관리론-D.pdf",
+          2,
+          0.549
+        ]
+      ]
+    },
+    {
+      "id": 30,
+      "type": "keyword",
+      "confusable": false,
+      "question": "수질오염총량관리제도",
+      "subject_rank": 1,
+      "phrase_rank": 1,
+      "top3": [
+        [
+          "환경공학개론-D.pdf",
+          2,
+          0.648
+        ],
+        [
+          "환경공학개론-D.pdf",
+          1,
+          0.547
+        ],
+        [
+          "환경공학개론-D.pdf",
+          2,
+          0.493
+        ]
+      ]
+    }
+  ]
+}
